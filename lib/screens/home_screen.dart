@@ -46,7 +46,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   icon: const Icon(Icons.clear),
                   onPressed: () {
                     _searchController.clear();
-                    Provider.of<MovieProvider>(context, listen: false).clearSearch();
+                    Provider.of<MovieProvider>(
+                      context,
+                      listen: false,
+                    ).clearSearch();
                   },
                 ),
                 border: OutlineInputBorder(
@@ -56,7 +59,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 fillColor: Colors.white,
               ),
               onSubmitted: (value) {
-                Provider.of<MovieProvider>(context, listen: false).search(value);
+                Provider.of<MovieProvider>(
+                  context,
+                  listen: false,
+                ).search(value);
               },
             ),
           ),
@@ -85,8 +91,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     ? CachedNetworkImage(
                         imageUrl: movie.fullPosterPath,
                         width: 50,
-                        placeholder: (context, url) => const CircularProgressIndicator(),
-                        errorWidget: (context, url, error) => const Icon(Icons.error),
+                        placeholder: (context, url) => const SizedBox(
+                          width: 50,
+                          child: Center(
+                            child: CircularProgressIndicator(),
+                          ),
+                        ),
+                        errorWidget: (context, url, error) =>
+                            const Icon(Icons.error),
                       )
                     : const Icon(Icons.movie, size: 50),
                 title: Text(movie.title),

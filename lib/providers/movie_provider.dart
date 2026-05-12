@@ -9,7 +9,8 @@ class MovieProvider with ChangeNotifier {
   bool _isLoading = false;
   String _errorMessage = '';
 
-  List<Movie> get movies => _searchResults.isNotEmpty ? _searchResults : _movies;
+  List<Movie> get movies =>
+      _searchResults.isNotEmpty ? _searchResults : _movies;
   bool get isLoading => _isLoading;
   String get errorMessage => _errorMessage;
 

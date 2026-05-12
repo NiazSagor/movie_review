@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:movie_review/main.dart';
-import 'package:movie_review/screens/home_screen.dart';
 
 void main() {
   testWidgets('Movie review app smoke test', (WidgetTester tester) async {

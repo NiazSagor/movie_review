@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import '../models/movie.dart';
 
 class ApiService {
   static const String _baseUrl = 'https://api.themoviedb.org/3';
-  // IMPORTANT: Replace with your actual TMDb API key.
-  static const String _apiKey = 'YOUR_TMDB_API_KEY';
+  static final String _apiKey = dotenv.get('TMDB_API_KEY');
 
   Future<List<Movie>> fetchPopularMovies() async {
     final response = await http.get(
